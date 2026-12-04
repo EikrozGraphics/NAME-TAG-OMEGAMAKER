@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGAMAKER · Name tag</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#080707;--panel:#131010;--ink:#f7f2f0;--mute:#9a8e8a;--accent:#ff3b1f;--accent-warm:#ff6a00;--line:#2b2120;--header:#0d0a0a;--plate:#191414;--plate-ink:#fff7f4;
+--font:"Rajdhani","Segoe UI",system-ui,sans-serif;--sym:"Noto Sans","Segoe UI Symbol","Segoe UI","Arial Unicode MS",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.4 var(--font);padding:26px 16px 48px;
+background:radial-gradient(ellipse at 50% -10%,rgba(255,59,31,.2),transparent 55%),repeating-linear-gradient(115deg,transparent 0 30px,rgba(255,106,0,.04) 30px 31px),var(--bg)}
+main{max-width:520px;margin:0 auto}
+h1{margin:6px 0 4px;font:700 clamp(36px,11vw,56px)/1.1 var(--font);letter-spacing:.07em;text-align:center}
+.ring{position:relative;display:inline-block;margin:0 .1em}
+.ring::after{content:"";position:absolute;left:50%;top:50%;width:1.2em;height:1.2em;transform:translate(-50%,-50%);border:.05em solid var(--accent);border-radius:50%}
+.sub{margin:0 0 22px;text-align:center;color:var(--mute);font-weight:600;letter-spacing:.12em}
+.panel{background:var(--panel);border-top:4px solid var(--accent);padding:22px 18px 18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.top-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.counter{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.counter.max{color:var(--accent-warm)}
+label{display:block;font-weight:600;color:var(--mute);margin-bottom:2px}
+input,select{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:600 28px var(--font);letter-spacing:.04em;padding:8px 2px;outline:0;border-radius:0}
+input:focus,select:focus{border-color:var(--accent)}
+select{font-size:20px;cursor:pointer}
+select option{background:var(--panel);color:var(--ink)}
+button:focus-visible,.plate:focus-visible,summary:focus-visible{outline:3px solid var(--accent-warm);outline-offset:2px}
+.lab{margin:22px 0 8px;font-weight:600;color:var(--mute)}
+.card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.strip{display:flex;justify-content:space-between;align-items:center;background:var(--header);border:1px solid var(--line);border-bottom:0;color:#fff;padding:9px 16px;font:700 17px var(--font);letter-spacing:.14em}
+.strip b{color:var(--accent-warm);font-weight:700}
+.plate{display:flex;align-items:center;justify-content:center;min-height:104px;padding:20px 14px;background:var(--plate);color:var(--plate-ink);border-left:6px solid var(--accent);border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font:500 clamp(28px,9vw,40px)/1.6 var(--sym);white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;transition:background .15s,border-color .15s}
+.card:hover .plate{background:#241614;border-left-color:var(--accent-warm)}
+.card:active .plate{background:#321914}
+.plate.demo{opacity:.55}
+#tag{padding-left:.9em}
+.hint{margin:8px 0 0;color:var(--mute);font-weight:600}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--mute)}
+.font-row{margin-top:12px}
+.fx-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.fx-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fx-tag{font-size:12px;font-weight:700;color:var(--mute);min-width:54px;letter-spacing:.06em}
+.fx-btn{border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--sym);padding:5px 9px;cursor:pointer;border-radius:3px;transition:background .12s,border-color .12s}
+.fx-btn:hover{border-color:var(--accent-warm);background:rgba(255,59,31,.16)}
+.fx-clean{margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 13px var(--font);letter-spacing:.08em;padding:6px 12px;cursor:pointer;border-radius:3px}
+.fx-clean:hover{color:var(--ink);border-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:linear-gradient(90deg,var(--accent),var(--accent-warm));color:#fff;padding:11px 26px;font:700 17px var(--font);letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast,.plate,.fx-btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>OMEG<span class="ring">A</span>MAKER</h1>
+  <p class="sub">Name tag del clan</p>
+
+  <section class="panel">
+    <div class="top-row">
+      <label for="name">Tu nombre</label>
+      <span class="counter" id="counter">CARACTERES: 2 / 12</span>
+    </div>
+    <input id="name" type="text" maxlength="10" placeholder="Escribe aquí (máx. 10)" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+    <p class="lab" id="lab">Ejemplo</p>
+    <div class="card" id="card">
+      <div class="strip"><b>NAME TAG</b><span>OMEG<span class="ring">A</span>MAKER</span></div>
+      <div class="plate demo" id="out" role="button" tabindex="0" aria-label="Copiar name tag"><span id="tag"></span></div>
+    </div>
+    <p class="hint">Toca el nombre para copiarlo</p>
+
+    <details open>
+      <summary>Fuentes y símbolos</summary>
+
+      <div class="font-row">
+        <label for="fontStyle">Estilo de fuente</label>
+        <select id="fontStyle" aria-label="Estilo de fuente">
+          <option value="omegaSmallCaps" selected>SMALL CAPS</option>
+          <option value="soft">SOFT ❀</option>
+          <option value="smallCaps">VETERANO</option>
+          <option value="gothic">TÓXICO</option>
+          <option value="script">INSANO</option>
+          <option value="double">DOBLE</option>
+        </select>
+      </div>
+
+      <div class="fx-box">
+        <label>Símbolos especiales (toca para insertar o quitar al final)</label>
+        <div class="fx-row">
+          <span class="fx-tag">ARRIBA</span>
+          <button type="button" class="fx-btn" data-sym="ͣ" title="ᵃ">ᵃ</button>
+          <button type="button" class="fx-btn" data-sym="ͫ" title="ᵐ">ᵐ</button>
+          <button type="button" class="fx-btn" data-sym="ͥ" title="ⁱ">ⁱ</button>
+          <button type="button" class="fx-btn" data-sym="ͦ" title="ᵒ">ᵒ</button>
+          <button type="button" class="fx-btn" data-sym="ͧ" title="ᵘ">ᵘ</button>
+          <button type="button" class="fx-btn" data-sym="̽" title="x">x</button>
+          <button type="button" class="fx-btn" data-sym="͘" title="●">●</button>
+        </div>
+        <div class="fx-row">
+          <span class="fx-tag">MEDIO</span>
+          <button type="button" class="fx-btn" data-sym="̸" title="Slash">SLASH</button>
+          <button type="button" class="fx-btn" data-sym="̷" title="Diagonal">/</button>
+          <button type="button" class="fx-btn" data-sym="̶" title="Tachado">-</button>
+        </div>
+        <div class="fx-row">
+          <span class="fx-tag">ABAJO</span>
+          <button type="button" class="fx-btn" data-sym="̣" title="Punto">.</button>
+          <button type="button" class="fx-btn" data-sym="͢" title="Flecha">⮕</button>
+          <button type="button" class="fx-btn" data-sym="͓" title="X abajo">x</button>
+          <button type="button" class="fx-btn" data-sym="͜" title="Arco">‿</button>
+          <button type="button" class="fx-btn" data-sym="̰" title="Virgulilla">~</button>
+        </div>
+        <button type="button" class="fx-clean" id="clearFx">LIMPIAR SÍMBOLOS ESPECIALES</button>
+      </div>
+    </details>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const MAX_TOTAL=12;
+const FIXED_PREFIX='\u20DD\u3031';
+
+const $=s=>document.querySelector(s);
+const nameEl=$('#name'),tag=$('#tag'),out=$('#out'),lab=$('#lab'),toastEl=$('#toast'),fontEl=$('#fontStyle'),counterEl=$('#counter'),clearFxBtn=$('#clearFx');
+
+const OMEGA_SMALL={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};
+
+const FONTS={
+  omegaSmallCaps:{
+    suffix:'',
+    map:OMEGA_SMALL,
+    fallbackUpper:true
+  },
+  soft:{
+    suffix:'❀',
+    map:{a:'α',b:'b',c:'c',d:'d',e:'ε',f:'f',g:'g',h:'h',i:'ı',j:'ȷ',k:'k',l:'l',m:'m',n:'n',o:'o',p:'p',q:'q',r:'r',s:'s',t:'t',u:'υ',v:'v',w:'w',x:'x',y:'y',z:'z',A:'Α',B:'Β',C:'C',D:'D',E:'Ε',F:'F',G:'G',H:'H',I:'Ι',J:'J',K:'Κ',L:'L',M:'Μ',N:'Ν',O:'Ο',P:'Ρ',Q:'Q',R:'R',S:'S',T:'Τ',U:'Υ',V:'V',W:'W',X:'Χ',Y:'Y',Z:'Ζ'},
+    fallbackUpper:false
+  },
+  smallCaps:{
+    suffix:'',
+    map:{a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'},
+    fallbackUpper:false
+  },
+  gothic:{
+    suffix:'',
+    map:{a:'𝖆',b:'𝖇',c:'𝖈',d:'𝖉',e:'𝖊',f:'𝖋',g:'𝖌',h:'𝖍',i:'𝖎',j:'𝖏',k:'𝖐',l:'𝖑',m:'𝖒',n:'𝖓',o:'𝖔',p:'𝖕',q:'𝖖',r:'𝖗',s:'𝖘',t:'𝖙',u:'𝖚',v:'𝖛',w:'𝖜',x:'𝖝',y:'𝖞',z:'𝖟',A:'𝕬',B:'𝕭',C:'𝕮',D:'𝕯',E:'𝕰',F:'𝕱',G:'𝕲',H:'𝕳',I:'𝕴',J:'𝕵',K:'𝕶',L:'𝕷',M:'𝕸',N:'𝕹',O:'𝕺',P:'𝕻',Q:'𝕼',R:'𝕽',S:'𝕾',T:'𝕿',U:'𝖀',V:'𝖁',W:'𝖂',X:'𝖃',Y:'𝖄',Z:'𝖅'},
+    fallbackUpper:false
+  },
+  script:{
+    suffix:'',
+    map:{a:'𝓪',b:'𝓫',c:'𝓬',d:'𝓭',e:'𝓮',f:'𝓯',g:'𝓰',h:'𝓱',i:'𝓲',j:'𝓳',k:'𝓴',l:'𝓵',m:'𝓶',n:'𝓷',o:'𝓸',p:'𝓹',q:'𝓺',r:'𝓻',s:'𝓼',t:'𝓽',u:'𝓾',v:'𝓿',w:'𝔀',x:'𝔁',y:'𝔂',z:'𝔃',A:'𝓐',B:'𝓑',C:'𝓒',D:'𝓓',E:'𝓔',F:'𝓕',G:'𝓖',H:'𝓗',I:'𝓘',J:'𝓙',K:'𝓚',L:'𝓛',M:'𝓜',N:'𝓝',O:'𝓞',P:'𝓟',Q:'𝓠',R:'𝓡',S:'𝓢',T:'𝓣',U:'𝓤',V:'𝓥',W:'𝓦',X:'𝓧',Y:'𝓨',Z:'𝓩'},
+    fallbackUpper:false
+  },
+  double:{
+    suffix:'',
+    map:{a:'𝕒',b:'𝕓',c:'𝕔',d:'𝕕',e:'𝕖',f:'𝕗',g:'𝕘',h:'𝕙',i:'𝕚',j:'𝕛',k:'𝕜',l:'𝕝',m:'𝕞',n:'𝕟',o:'𝕠',p:'𝕡',q:'𝕢',r:'𝕣',s:'𝕤',t:'𝕥',u:'𝕦',v:'𝕧',w:'𝕨',x:'𝕩',y:'𝕪',z:'𝕫',A:'𝔸',B:'𝔹',C:'ℂ',D:'𝔻',E:'𝔼',F:'𝔽',G:'𝔾',H:'ℍ',I:'𝕀',J:'𝕁',K:'𝕂',L:'𝕃',M:'𝕄',N:'ℕ',O:'𝕆',P:'ℙ',Q:'ℚ',R:'ℝ',S:'𝕊',T:'𝕋',U:'𝕌',V:'𝕍',W:'𝕎',X:'𝕏',Y:'𝕐',Z:'ℤ'},
+    fallbackUpper:false
+  }
+};
+
+let extraMarks=[];
+
+function mapChar(c,style){
+  if(style.map[c])return style.map[c];
+  const lo=c.toLowerCase();
+  if(style.map[lo])return style.map[lo];
+  return style.fallbackUpper?c.toUpperCase():c;
+}
+
+function buildResult(rawInput,style,marks){
+  const prefixChars=[...FIXED_PREFIX];
+  const prefixLen=prefixChars.length;
+  const availForBody=Math.max(0,MAX_TOTAL-prefixLen);
+
+  const cleanName=rawInput.trim().replace(/\s+/g,' ');
+  const src=cleanName||'EIKROZ';
+  const bodyMapped=[...src].map(c=>mapChar(c,style)).join('');
+
+  let bodyChars=[...bodyMapped];
+  if(style.suffix)bodyChars.push(...[...style.suffix]);
+  if(marks.length)bodyChars.push(...[...marks.join('')]);
+
+  const overLimit=bodyChars.length>availForBody;
+  if(overLimit)bodyChars=bodyChars.slice(0,availForBody);
+
+  const finalText=[...prefixChars,...bodyChars].join('');
+  return {
+    text:finalText,
+    totalCount:[...finalText].length,
+    overLimit
+  };
+}
+
+function render(){
+  const style=FONTS[fontEl.value]||FONTS.omegaSmallCaps;
+  const res=buildResult(nameEl.value,style,extraMarks);
+  tag.textContent=res.text;
+  out.classList.toggle('demo',!nameEl.value.trim());
+  lab.textContent=nameEl.value.trim()?'Tu name tag':'Ejemplo';
+  counterEl.textContent=`CARACTERES: ${res.totalCount} / ${MAX_TOTAL}`;
+  counterEl.classList.toggle('max',res.totalCount>=MAX_TOTAL);
+  return res;
+}
+
+nameEl.addEventListener('input',()=>{
+  const chars=[...nameEl.value];
+  if(chars.length>10){
+    nameEl.value=chars.slice(0,10).join('');
+    toast('Máximo 10 caracteres para el nombre');
+  }
+  const res=render();
+  if(res.overLimit){
+    toast(`Límite de ${MAX_TOTAL} caracteres alcanzado`);
+  }
+});
+
+document.querySelectorAll('.fx-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const sym=btn.dataset.sym;
+    const idx=extraMarks.lastIndexOf(sym);
+    if(idx!==-1){
+      extraMarks.splice(idx,1);
+      render();
+      toast('Símbolo quitado');
+      return;
+    }
+    const style=FONTS[fontEl.value]||FONTS.omegaSmallCaps;
+    const currentRes=buildResult(nameEl.value,style,extraMarks);
+    if(currentRes.totalCount>=MAX_TOTAL){
+      toast(`Límite de ${MAX_TOTAL} caracteres alcanzado`);
+      return;
+    }
+    extraMarks.push(sym);
+    const nextRes=render();
+    toast(nextRes.overLimit?`Ajustado a ${MAX_TOTAL} caracteres`:'Símbolo agregado');
+  });
+});
+
+clearFxBtn.addEventListener('click',()=>{
+  extraMarks=[];
+  render();
+  toast('Símbolos especiales limpios');
+});
+
+let t;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(t);t=setTimeout(()=>toastEl.classList.remove('on'),1800)}
+
+async function copy(){
+  if(!nameEl.value.trim()){toast('Escribe tu nombre primero');nameEl.focus();return}
+  const text=tag.textContent;
+  try{await navigator.clipboard.writeText(text);toast('¡Copiado!');return}catch(e){}
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  ta.remove();
+  toast(ok?'¡Copiado!':'No se pudo copiar');
+}
+
+fontEl.addEventListener('change',render);
+out.addEventListener('click',copy);
+out.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}});
+render();
+</script>
+</body>
+</html>
